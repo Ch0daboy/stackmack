@@ -1,0 +1,27 @@
+{
+  "name": "{{PROJECT_NAME}}-api",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migrate:generate": "drizzle-kit generate",
+    "migrate:apply": "wrangler d1 migrations apply $npm_package_config_db",
+    "types": "wrangler types"
+  },
+  "config": {
+    "db": "{{D1_NAME}}"
+  },
+  "dependencies": {
+    "drizzle-orm": "^0.35.3",
+    "hono": "^4.4.12",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20240821.0",
+    "drizzle-kit": "^0.24.0",
+    "typescript": "^5.5.4",
+    "wrangler": "^3.74.0"
+  }
+}

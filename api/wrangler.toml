@@ -1,0 +1,29 @@
+name = "{{PROJECT_NAME}}-api"
+main = "src/index.ts"
+compatibility_date = "2025-08-12"
+workers_dev = true
+
+[vars]
+APP_NAME = "{{PROJECT_NAME}}"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "{{D1_NAME}}"
+database_id = "{{D1_ID}}"
+
+# Uncommented by bootstrap if selected:
+# [[kv_namespaces]]
+# binding = "KV"
+# id = "{{KV_ID}}"
+
+# [[r2_buckets]]
+# binding = "ASSETS"
+# bucket_name = "{{R2_BUCKET}}"
+
+# [queues.producers]
+# bindings = [{ binding = "JOB_QUEUE", queue = "{{QUEUE_NAME}}" }]
+
+# [queues.consumers]
+# queues = [{ queue = "{{QUEUE_NAME}}", max_batch_size = 10 }]
+
+# triggers = { crons = ["*/5 * * * *"] } # Set by bootstrap if provided
